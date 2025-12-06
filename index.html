@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LG Solar - Mejora el medio ambiente</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="logo-dots">:: </span>
+            <span class="logo-text">LG Solar</span>
+            <span class="tagline">Mejora el medio ambiente</span>
+        </div>
+        <nav>
+            <a href="#porque">Por qué LG Solar</a>
+            <a href="#acerca">Acerca de</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Son tiempos<br>de cambio</h1>
+            <p>Genera y almacena tu propia energía. Empieza a ahorrar<br>ya con energía limpia y ecológica.</p>
+            <a href="#form" class="btn-primary">Ver cómo</a>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form">
+        <div class="form-container">
+            <h2>¡Obtén hoy un estimado sin compromiso!</h2>
+            <form id="contactForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Apellido *</label>
+                        <input type="text" id="apellido" name="apellido" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dirección</label>
+                        <input type="text" id="direccion" name="direccion">
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="propietario" name="tipo" value="propietario">
+                        <label for="propietario">Propietario</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="empresario" name="tipo" value="empresario">
+                        <label for="empresario">Empresario</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h2>¡Registro Exitoso!</h2>
+            <p>Gracias por tu interés en LG Solar</p>
+            <div class="user-data" id="userData"></div>
+            <p>Nos pondremos en contacto contigo pronto para brindarte tu estimado personalizado.</p>
+            <button class="btn-close" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const modal = document.getElementById('modal');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const apellido = document.getElementById('apellido').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            const direccion = document.getElementById('direccion').value;
+            const propietario = document.getElementById('propietario').checked;
+            const empresario = document.getElementById('empresario').checked;
+            
+            if (!nombre || !apellido || !email || !telefono) {
+                alert('Por favor completa todos los campos requeridos');
+                return;
+            }
+
+            if (!propietario && !empresario) {
+                alert('Por favor selecciona al menos un tipo (Propietario o Empresario)');
+                return;
+            }
+
+            let tipo = '';
+            if (propietario && empresario) {
+                tipo = 'Propietario y Empresario';
+            } else if (propietario) {
+                tipo = 'Propietario';
+            } else {
+                tipo = 'Empresario';
+            }
+
+            const userData = document.getElementById('userData');
+            userData.innerHTML = `
+                <p><strong>Nombre:</strong> ${nombre} ${apellido}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Teléfono:</strong> ${telefono}</p>
+                ${direccion ? `<p><strong>Dirección:</strong> ${direccion}</p>` : ''}
+                <p><strong>Tipo:</strong> ${tipo}</p>
+            `;
+
+            modal.classList.add('active');
+            form.reset();
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+/* Reset y estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+header {
+    background: white;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo-dots {
+    color: #d2691e;
+    font-size: 20px;
+}
+
+.logo-text {
+    color: #333;
+}
+
+.tagline {
+    color: #666;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    color: #666;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #d2691e;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(to right, rgba(90, 60, 40, 0.85) 0%, rgba(180, 130, 80, 0.4) 50%, rgba(244, 228, 212, 0.2) 100%), url('ingeniero.jfif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 80px 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+.hero-content {
+    max-width: 600px;
+    z-index: 1;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.hero p {
+    color: rgba(255,255,255,0.9);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    background: white;
+    color: #d2691e;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.hero-image {
+    display: none;
+}
+
+/* Form Section */
+.form-section {
+    background: #1a2332;
+    padding: 80px 50px;
+}
+
+.form-section h2 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+.form-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group input {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-right: none;
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-group:last-child input {
+    border-right: 1px solid rgba(255,255,255,0.3);
+}
+
+.form-group input:focus {
+    border-color: #d2691e;
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.checkbox-item label {
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-submit {
+    background: #d2691e;
+    color: white;
+    padding: 15px 60px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    float: right;
+}
+
+.btn-submit:hover {
+    background: #b8591a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(210,105,30,0.3);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+}
+
+.modal-icon {
+    width: 80px;
+    height: 80px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 48px;
+    color: white;
+    font-weight: bold;
+}
+
+.modal-content h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.user-data {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.user-data p {
+    margin: 10px 0;
+    color: #333;
+}
+
+.user-data strong {
+    color: #d2691e;
+}
+
+.btn-close {
+    background: #d2691e;
+    color: white;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.btn-close:hover {
+    background: #b8591a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(210, 105, 30, 0.3);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group input {
+        border-right: 1px solid rgba(255,255,255,0.3);
+        border-bottom: none;
+    }
+
+    .form-group:last-child input {
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .hero-image {
+        display: none;
+    }
+
+    .modal-content {
+        padding: 30px 20px;
+    }
+}
